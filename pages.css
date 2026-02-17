@@ -1,0 +1,152 @@
+/* Subpages: experience.html, education.html */
+
+.page-main {
+  padding-top: var(--header-height);
+  min-height: 100vh;
+}
+
+.page-hero {
+  padding: var(--space-3xl) 0;
+  background: linear-gradient(180deg, rgba(46, 196, 181, 0.08) 0%, var(--color-bg) 100%);
+  text-align: center;
+}
+
+.page-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400;
+  color: var(--color-text);
+  margin: 0 0 var(--space-sm);
+}
+
+.page-hero__subtitle {
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-xl);
+}
+
+.page-content {
+  padding: var(--space-3xl) 0;
+}
+
+/* Experience page cards */
+.experience-page {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.exp-card {
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  transition: box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.exp-card:hover {
+  box-shadow: 0 12px 32px rgba(46, 196, 181, 0.12);
+  border-color: rgba(46, 196, 181, 0.2);
+}
+
+.exp-card__header {
+  margin-bottom: var(--space-md);
+}
+
+.exp-card__date {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-teal);
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-xs);
+}
+
+.exp-card__role {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.exp-card__bullets {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.exp-card__bullets li {
+  margin-bottom: var(--space-sm);
+}
+
+/* Education page cards */
+.education-page {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.edu-card {
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  transition: box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.edu-card:hover {
+  box-shadow: 0 12px 32px rgba(46, 196, 181, 0.12);
+  border-color: rgba(46, 196, 181, 0.2);
+}
+
+.edu-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.edu-card__institution {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 var(--space-xs);
+}
+
+.edu-card__degree {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-xs);
+}
+
+.edu-card__dates {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-sm);
+}
+
+.edu-card__activities,
+.edu-card__skills {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.edu-card__activities {
+  margin-top: var(--space-sm);
+}
+
+.page-cta {
+  text-align: center;
+  margin-top: var(--space-2xl);
+}
+
+.site-footer a {
+  color: var(--color-accent);
+}
+
+.site-footer a:hover {
+  color: var(--color-accent-hover);
+}
