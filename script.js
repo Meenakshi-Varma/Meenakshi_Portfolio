@@ -55,6 +55,30 @@
     });
   }
 
+  // ----- Process steps: each step gets .is-in-view when it scrolls into view (staggered scroll effect) -----
+  function initProcessStepObserver() {
+    var processSteps = document.querySelectorAll(".process .process-step");
+    if (!processSteps.length || reducedMotion) {
+      processSteps.forEach(function (step) {
+        step.classList.add("is-in-view");
+      });
+      return;
+    }
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in-view");
+          }
+        });
+      },
+      { root: null, rootMargin: "0px 0px -15% 0px", threshold: 0 }
+    );
+    processSteps.forEach(function (step) {
+      observer.observe(step);
+    });
+  }
+
   // ----- Reveal elements (e.g. timeline items): add .is-visible with stagger -----
   function initRevealObserver() {
     if (!revealElements.length || reducedMotion) {
@@ -178,6 +202,39 @@
     });
   }
 
+  // ----- Hero photo: try several filenames so it works when the file is in assets -----
+  function initHeroPhoto() {
+    var img = document.querySelector(".hero__photo");
+    var fallback = img ? img.nextElementSibling : null;
+    if (!img || !fallback) return;
+    img.style.display = "none";
+    fallback.style.display = "flex";
+    var base = "assets/";
+    var candidates = [
+      "meenakshi-photo.jpg",
+      "meenakshi-photo.jpeg",
+      "meenakshi-photo.png",
+      "meenakshi-photo.JPG",
+      "meenakshi-photo.JPEG",
+      "meenakshi-photo.PNG"
+    ];
+    var index = 0;
+    function tryNext() {
+      if (index >= candidates.length) return;
+      var testSrc = base + candidates[index];
+      index += 1;
+      var testImg = new Image();
+      testImg.onload = function () {
+        img.src = testSrc;
+        img.style.display = "";
+        fallback.style.display = "none";
+      };
+      testImg.onerror = tryNext;
+      testImg.src = testSrc;
+    }
+    tryNext();
+  }
+
   // ----- Sticky CTA: show after scroll, hide when contact is in view -----
   function initStickyCta() {
     var stickyCta = document.getElementById("sticky-cta");
@@ -203,6 +260,7 @@
   initNavActive();
   initSmoothScroll();
   initNavToggle();
+  initHeroPhoto();
   initProjectExpand();
   initStickyCta();
 })();
